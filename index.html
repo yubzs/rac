@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://xlegvlkgxupfpyvvofqq.supabase.co https://*.giphy.com; media-src https://xlegvlkgxupfpyvvofqq.supabase.co blob:; connect-src https://xlegvlkgxupfpyvvofqq.supabase.co wss://xlegvlkgxupfpyvvofqq.supabase.co https://api.giphy.com; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
 <title>Randomahhchat</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22 width=%22512%22 height=%22512%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23ff3b3b%22/%3E%3Cstop offset=%221%22 stop-color=%22%23d00000%22/%3E%3C/linearGradient%3E%3Cfilter id=%22glow%22 x=%22-20%25%22 y=%22-20%25%22 width=%22140%25%22 height=%22140%25%22%3E%3CfeGaussianBlur stdDeviation=%2210%22 result=%22b%22/%3E%3CfeMerge%3E%3CfeMergeNode in=%22b%22/%3E%3CfeMergeNode in=%22SourceGraphic%22/%3E%3C/feMerge%3E%3C/filter%3E%3C/defs%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%230c0202%22/%3E%3Cg transform=%22translate(25.6 25.6) scale(.9)%22%3E%3Cpath d=%22M152 56H360A96 96 0 0 1 456 152V296A96 96 0 0 1 360 392H262L150 470L170 392H152A96 96 0 0 1 56 296V152A96 96 0 0 1 152 56Z%22 fill=%22none%22 stroke=%22url(%23g)%22 stroke-width=%2226%22 stroke-linejoin=%22round%22 filter=%22url(%23glow)%22/%3E%3C/g%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -131,6 +133,8 @@ audio.pic{width:320px}
 .card input{width:100%;margin:14px 0;padding:12px;border-radius:8px;border:0;background:var(--p4);color:var(--text);font-size:16px;outline:0}
 .card button{background:var(--red);color:#fff;border:0;border-radius:8px;padding:12px 20px;font-weight:700;cursor:pointer;width:100%;margin-top:6px}
 .card .alt{background:var(--p4)}
+pre{background:#000;padding:12px;border-radius:8px;overflow:auto;font-size:12px;margin:10px 0;max-height:240px}
+#err{color:#fff;background:#600;padding:8px;border-radius:6px;margin:8px 0}
 @media(max-width:1000px){.mem{display:none}}
 @media(max-width:700px){.side{width:190px}.search{width:150px}#gifp{width:300px}}
 .atabs{display:flex;gap:6px;margin:14px 0 6px}
@@ -147,7 +151,7 @@ audio.pic{width:320px}
 <canvas id="snow"></canvas>
 <div id="app" class="hide">
   <div class="side">
-    <div class="brand"><b>Randomahhchat</b></div>
+    <div class="brand"><div class="mark"><svg width="40" height="40" viewBox="30 30 452 466" aria-label="Randomahhchat logo"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3b3b"/><stop offset="1" stop-color="#d00000"/></linearGradient></defs><path d="M152 56H360A96 96 0 0 1 456 152V296A96 96 0 0 1 360 392H262L150 470L170 392H152A96 96 0 0 1 56 296V152A96 96 0 0 1 152 56Z" fill="none" stroke="url(#lg1)" stroke-width="30" stroke-linejoin="round"/></svg></div><b>Randomahhchat</b></div>
     <div class="tabs">
       <div class="tab" id="tabdms"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Direct Messages<i class="dot hide" id="dmdot"></i></div>
       <div class="tab on" id="tabch"><b style="width:20px;text-align:center;font-size:18px">#</b>Channels<i class="dot hide" id="chdot"></i></div>
@@ -175,7 +179,7 @@ audio.pic{width:320px}
         <input type="file" id="file" class="hide">
       </div>
       <div class="pick emo hide" id="emo"></div>
-      <div class="pick hide" id="gifp"><input id="gq" placeholder="Search GIPHY" autocomplete="off"><div class="ggrid" id="gg"></div><small>GIFS by GIPHY</small></div>
+      <div class="pick hide" id="gifp"><input id="gq" placeholder="Search GIPHY" autocomplete="off"><div class="ggrid" id="gg"></div><small>Powered by GIPHY</small></div>
     </div>
   </div>
   <div class="mem">
@@ -188,17 +192,230 @@ audio.pic{width:320px}
   <div class="joinmark"><svg width="72" height="72" viewBox="30 30 452 466" aria-label="Randomahhchat logo"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3b3b"/><stop offset="1" stop-color="#d00000"/></linearGradient></defs><path d="M152 56H360A96 96 0 0 1 456 152V296A96 96 0 0 1 360 392H262L150 470L170 392H152A96 96 0 0 1 56 296V152A96 96 0 0 1 152 56Z" fill="none" stroke="url(#lg2)" stroke-width="30" stroke-linejoin="round"/></svg></div><h1 style="text-align:center">Randomahhchat</h1><div class="atabs"><button id="tlogin" class="on">Log in</button><button id="tsign">Sign up</button></div>
   <input id="aemail" type="email" placeholder="Email" autocomplete="email">
   <input id="auser" class="hide" maxlength="20" placeholder="Username (letters, numbers, _)" autocomplete="username">
-  <input id="apass" type="password" placeholder="Password (min 6 characters)" autocomplete="current-password">
+  <input id="apass" type="password" placeholder="Password (min 8 characters)" autocomplete="current-password">
   <p id="amsg"></p>
   <button id="abtn">Log in</button>
   <button type="button" class="alt hide" id="aforgot" style="margin-top:8px">Forgot password?</button>
+</div></div>
+
+<div class="modal hide" id="setup"><div class="card">
+  <h1>Supabase setup</h1>
+  <p id="err" class="hide"></p>
+  <p>Run this once in the Supabase SQL editor (it's safe to run again):</p>
+<pre id="sql">-- 1) profiles
+create table if not exists public.profiles (
+  id uuid primary key references auth.users(id) on delete cascade,
+  username text not null check (username ~ '^\w{3,20}$'),
+  created_at timestamptz default now()
+);
+alter table public.profiles add column if not exists bio text check (char_length(bio) between 0 and 350);
+alter table public.profiles add column if not exists avatar_url text;
+alter table public.profiles add column if not exists status text default 'online';
+alter table public.profiles add column if not exists last_seen timestamptz default now();
+create unique index if not exists profiles_username_key on public.profiles (lower(username));
+alter table public.profiles enable row level security;
+grant select on public.profiles to authenticated;
+revoke update on public.profiles from authenticated;
+grant update (bio, avatar_url, status, last_seen) on public.profiles to authenticated;
+drop policy if exists "profiles read" on public.profiles;
+drop policy if exists "profiles update own" on public.profiles;
+create policy "profiles read" on public.profiles for select to authenticated using (true);
+create policy "profiles update own" on public.profiles for update to authenticated
+  using (id = auth.uid()) with check (id = auth.uid());
+
+create or replace function public.handle_new_user() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  insert into public.profiles (id, username)
+  values (new.id, coalesce(new.raw_user_meta_data->>'username', 'user' || substr(new.id::text, 1, 8)));
+  return new;
+end $$;
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created after insert on auth.users
+for each row execute function public.handle_new_user();
+
+create or replace function public.username_available(n text) returns boolean
+language sql security definer stable set search_path = public as $$
+  select not exists (select 1 from public.profiles where lower(username) = lower(n));
+$$;
+grant execute on function public.username_available(text) to anon, authenticated;
+
+create or replace function public.my_username() returns text
+language sql security definer stable set search_path = public as $$
+  select username from public.profiles where id = auth.uid();
+$$;
+grant execute on function public.my_username() to authenticated;
+
+-- 2) messages
+create table if not exists public.messages (
+  id bigint generated always as identity primary key,
+  channel text not null,
+  username text not null,
+  content text not null check (char_length(content) between 1 and 1000),
+  created_at timestamptz default now()
+);
+alter table public.messages add column if not exists edited_at timestamptz;
+alter table public.messages add column if not exists user_id uuid default auth.uid();
+revoke all on public.messages from anon;
+grant usage on schema public to authenticated;
+grant select, insert, delete on public.messages to authenticated;
+revoke update on public.messages from authenticated;
+grant update (content, edited_at) on public.messages to authenticated;
+alter table public.messages enable row level security;
+drop policy if exists "read" on public.messages;
+drop policy if exists "write" on public.messages;
+drop policy if exists "edit" on public.messages;
+drop policy if exists "remove" on public.messages;
+create policy "read" on public.messages for select to authenticated using (
+  channel not like 'dm:%'
+  or public.my_username() = any (string_to_array(substr(channel, 4), '|'))
+);
+create policy "write" on public.messages for insert to authenticated with check (
+  user_id = auth.uid() and username = public.my_username() and (
+    channel in ('General','General-2','Random','Memez')
+    or (channel like 'dm:%'
+        and array_length(string_to_array(substr(channel, 4), '|'), 1) = 2
+        and public.my_username() = any (string_to_array(substr(channel, 4), '|')))
+  )
+);
+create policy "edit" on public.messages for update to authenticated
+  using (user_id = auth.uid()) with check (user_id = auth.uid());
+create policy "remove" on public.messages for delete to authenticated
+  using (user_id = auth.uid());
+do $$ begin
+  alter publication supabase_realtime add table public.messages;
+exception when duplicate_object then null;
+end $$;
+
+-- 3) reports + swear-word list
+create table if not exists public.reports (
+  id bigint generated always as identity primary key,
+  message_id bigint,
+  reporter_id uuid not null default auth.uid(),
+  reason text check (char_length(reason) between 0 and 300),
+  created_at timestamptz default now()
+);
+alter table public.reports enable row level security;
+grant insert on public.reports to authenticated;
+drop policy if exists "reports insert" on public.reports;
+create policy "reports insert" on public.reports for insert to authenticated
+  with check (reporter_id = auth.uid());
+create table if not exists public.cuss_words (word text primary key);
+alter table public.cuss_words enable row level security;
+grant select on public.cuss_words to authenticated;
+drop policy if exists "cuss read" on public.cuss_words;
+create policy "cuss read" on public.cuss_words for select to authenticated using (true);
+
+-- 4) uploads (files + profile pictures)
+insert into storage.buckets (id, name, public, file_size_limit)
+values ('uploads', 'uploads', true, 26214400)
+on conflict (id) do update set public = true, file_size_limit = 26214400;
+drop policy if exists "uploads read" on storage.objects;
+drop policy if exists "uploads add" on storage.objects;
+drop policy if exists "uploads update" on storage.objects;
+drop policy if exists "uploads delete" on storage.objects;
+create policy "uploads read" on storage.objects for select to authenticated
+  using (bucket_id = 'uploads');
+create policy "uploads add" on storage.objects for insert to authenticated
+  with check (bucket_id = 'uploads' and (storage.foldername(name))[1] = auth.uid()::text);
+create policy "uploads update" on storage.objects for update to authenticated
+  using (bucket_id = 'uploads' and (storage.foldername(name))[1] = auth.uid()::text)
+  with check (bucket_id = 'uploads' and (storage.foldername(name))[1] = auth.uid()::text);
+create policy "uploads delete" on storage.objects for delete to authenticated
+  using (bucket_id = 'uploads' and (storage.foldername(name))[1] = auth.uid()::text);
+
+-- 5) private DM files + private DM typing
+insert into storage.buckets (id, name, public, file_size_limit)
+values ('dm-files', 'dm-files', false, 26214400)
+on conflict (id) do update set public = false, file_size_limit = 26214400;
+drop policy if exists "dmfiles read" on storage.objects;
+drop policy if exists "dmfiles add" on storage.objects;
+drop policy if exists "dmfiles delete" on storage.objects;
+create policy "dmfiles read" on storage.objects for select to authenticated
+  using (bucket_id = 'dm-files' and public.my_username() = any (string_to_array((storage.foldername(name))[1], '.')));
+create policy "dmfiles add" on storage.objects for insert to authenticated
+  with check (bucket_id = 'dm-files' and public.my_username() = any (string_to_array((storage.foldername(name))[1], '.')));
+create policy "dmfiles delete" on storage.objects for delete to authenticated
+  using (bucket_id = 'dm-files' and public.my_username() = any (string_to_array((storage.foldername(name))[1], '.')));
+drop policy if exists "dm typing read" on realtime.messages;
+drop policy if exists "dm typing write" on realtime.messages;
+create policy "dm typing read" on realtime.messages for select to authenticated
+  using (realtime.topic() like 'dmtyping:%' and public.my_username() = any (string_to_array(substr(realtime.topic(), 10), '|')));
+create policy "dm typing write" on realtime.messages for insert to authenticated
+  with check (realtime.topic() like 'dmtyping:%' and public.my_username() = any (string_to_array(substr(realtime.topic(), 10), '|')));
+
+-- 6) hardening: profile pictures only from your own storage, valid statuses only
+alter table public.profiles drop constraint if exists avatar_url_own_storage;
+alter table public.profiles add constraint avatar_url_own_storage
+  check (avatar_url is null or avatar_url like 'https://xlegvlkgxupfpyvvofqq.supabase.co/storage/v1/object/public/uploads/%') not valid;
+alter table public.profiles drop constraint if exists status_valid;
+alter table public.profiles add constraint status_valid
+  check (status is null or status in ('online','idle','dnd','invisible')) not valid;
+
+-- 7) abuse protection: message rate limit, bans, upload quota
+create index if not exists messages_user_time on public.messages (user_id, created_at desc);
+create or replace function public.limit_message_rate() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if (select count(*) from public.messages where user_id = new.user_id and created_at > now() - interval '10 seconds') >= 8 then
+    raise exception 'You are sending messages too fast. Slow down.';
+  end if;
+  if (select count(*) from public.messages where user_id = new.user_id and created_at > now() - interval '1 hour') >= 600 then
+    raise exception 'Hourly message limit reached. Try again later.';
+  end if;
+  return new;
+end $$;
+drop trigger if exists messages_rate_limit on public.messages;
+create trigger messages_rate_limit before insert on public.messages
+for each row execute function public.limit_message_rate();
+
+create table if not exists public.bans (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  reason text,
+  created_at timestamptz default now()
+);
+alter table public.bans enable row level security;
+revoke all on public.bans from anon, authenticated;
+create or replace function public.not_banned() returns boolean
+language sql security definer stable set search_path = public as $$
+  select not exists (select 1 from public.bans where user_id = auth.uid());
+$$;
+grant execute on function public.not_banned() to authenticated;
+
+create or replace function public.upload_allowed(b text, folder text) returns boolean
+language sql security definer stable set search_path = public as $$
+  select 524288000 > coalesce(sum((metadata->>'size')::bigint), 0) and 400 > count(*)
+  from storage.objects
+  where bucket_id = b and (storage.foldername(name))[1] = folder;
+$$;
+grant execute on function public.upload_allowed(text, text) to authenticated;
+
+drop policy if exists "write" on public.messages;
+create policy "write" on public.messages for insert to authenticated with check (
+  public.not_banned() and user_id = auth.uid() and username = public.my_username() and (
+    channel in ('General','General-2','Random','Memez')
+    or (channel like 'dm:%'
+        and array_length(string_to_array(substr(channel, 4), '|'), 1) = 2
+        and public.my_username() = any (string_to_array(substr(channel, 4), '|')))
+  )
+);
+drop policy if exists "uploads add" on storage.objects;
+create policy "uploads add" on storage.objects for insert to authenticated
+  with check (bucket_id = 'uploads' and (storage.foldername(name))[1] = auth.uid()::text
+              and public.not_banned() and public.upload_allowed('uploads', auth.uid()::text));
+drop policy if exists "dmfiles add" on storage.objects;
+create policy "dmfiles add" on storage.objects for insert to authenticated
+  with check (bucket_id = 'dm-files' and public.my_username() = any (string_to_array((storage.foldername(name))[1], '.'))
+              and public.not_banned() and public.upload_allowed('dm-files', (storage.foldername(name))[1]));</pre>
+  <button id="copysql">Copy SQL</button>
+  <button class="alt" id="closesetup">Close</button>
 </div></div>
 
 <div class="modal hide" id="profile"><div class="card">
   <h1 style="text-align:center">Your profile</h1>
   <div class="av profile-av" id="pav" title="Click to upload a new photo"></div>
   <input type="file" id="pfile" class="hide" accept="image/png,image/jpeg,image/gif,image/webp">
-  <p style="text-align:center;color:var(--mute);font-size:13px;margin-bottom:12px">Click the avatar to upload a profile picture (5 MB is da limit)</p>
+  <p style="text-align:center;color:var(--mute);font-size:13px;margin-bottom:12px">Click the avatar to upload a profile picture (max 5 MB)</p>
   <label style="display:block;color:var(--mute);font-size:13px;margin-bottom:4px">Status</label>
   <select id="pstatus" style="width:100%;background:var(--p4);border:0;border-radius:8px;color:var(--text);padding:10px;font:inherit;margin-bottom:12px;outline:0">
     <option value="online">Online</option>
@@ -217,7 +434,7 @@ audio.pic{width:320px}
 <div class="modal hide" id="cpass"><div class="card">
   <h1 style="text-align:center">Change password</h1>
   <input id="cpold" type="password" maxlength="72" placeholder="Current password" autocomplete="current-password">
-  <input id="cpnew" type="password" maxlength="72" placeholder="New password (min 6 characters)" autocomplete="new-password">
+  <input id="cpnew" type="password" maxlength="72" placeholder="New password (min 8 characters)" autocomplete="new-password">
   <input id="cpnew2" type="password" maxlength="72" placeholder="Confirm new password" autocomplete="new-password">
   <p id="cpmsg"></p>
   <button id="cpsave">Update password</button>
@@ -226,7 +443,7 @@ audio.pic{width:320px}
 
 <div class="modal hide" id="reset"><div class="card">
   <h1 style="text-align:center">Choose a new password</h1>
-  <input id="rpass" type="password" maxlength="72" placeholder="New password (min 6 characters)" autocomplete="new-password">
+  <input id="rpass" type="password" maxlength="72" placeholder="New password (min 8 characters)" autocomplete="new-password">
   <p id="rmsg"></p>
   <button id="rsave">Save password</button>
 </div></div>
@@ -249,6 +466,7 @@ const CATS = [
 const TEXT = CATS.flatMap(c => c.c || []);
 const EMOJI = "😀😂🤣😊😍😎🥹😭😡🔥💀👍👎🙏👀🎉❤️💔🤝😴🤔😅🙃😈👻🎄⛄❄️🎁✨💯".match(/\p{Extended_Pictographic}\uFE0F?/gu);
 const IMG = /^https?:\/\/\S+\.(png|jpe?g|gif|webp)(\?\S*)?$/i;
+const IMG_HOSTS = /^https:\/\/(media\d*\.giphy\.com|i\.giphy\.com)\//i;
 const UP = SUPABASE_URL + "/storage/v1/object/public/uploads/";
 const MAX_FILE = 25 * 1024 * 1024;
 const ICE = { iceServers: [{ urls: "stun:stun.l.google.com:19302" }] };
@@ -303,6 +521,7 @@ $("popup").addEventListener("click", e => { if (e.target.id === "popup") closePo
 const hash = s => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
 const nameColor = n => `hsl(${(340 + hash(n) % 50) % 360},95%,68%)`;
 const avatar = (el, n, url) => {
+  if (url && !url.startsWith(UP)) url = null;
   el.textContent = "";
   el.style.background = "";
   if (url) {
@@ -385,8 +604,8 @@ const chLabel = () => isDM() ? "@" + dmOther(channel) : "#" + channel;
 })();
 
 function showErr(t, e) {
-  console.error(e);
-  alertBox(t + (e && e.message ? e.message : "Something went wrong."), "Something went wrong");
+  $("err").textContent = t + e.message + (e.code ? " (code " + e.code + ")" : "");
+  $("err").classList.remove("hide"); $("setup").classList.remove("hide"); console.error(e);
 }
 
 function updateMeStatusLabel() {
@@ -548,7 +767,7 @@ function previewText(m) {
   let c = m.content || "";
   if (c.startsWith("dmfile:")) return "Sent an attachment";
   if (c.startsWith("↪ ") && c.includes("\n")) c = c.slice(c.indexOf("\n") + 1);
-  if (IMG.test(c.trim())) return "Sent an image or GIF";
+  if (IMG.test(c.trim()) && IMG_HOSTS.test(c.trim())) return "Sent an image or GIF";
   c = censor(c).replace(/\s+/g, " ").trim();
   return (m.username === user ? "You: " : "") + (c.length > 40 ? c.slice(0, 40) + "…" : c);
 }
@@ -593,7 +812,7 @@ function media(t) {
   if (t.startsWith("dmfile:")) return dmFileEl(t.slice(7));
   const up = t.startsWith(UP), ext = t.split("?")[0].split(".").pop().toLowerCase();
   let el;
-  if (IMG.test(t) || (up && /^(png|jpe?g|gif|webp)$/.test(ext))) {
+  if ((IMG.test(t) && IMG_HOSTS.test(t)) || (up && /^(png|jpe?g|gif|webp)$/.test(ext))) {
     el = new Image(); el.src = t; el.alt = "image"; el.loading = "lazy"; el.style.cursor = "pointer";
     el.onclick = () => window.open(t, "_blank", "noopener");
   } else if (up && /^(mp4|webm|mov)$/.test(ext)) { el = document.createElement("video"); el.src = t; el.controls = true; el.preload = "metadata"; }
@@ -714,7 +933,7 @@ async function delMsg(id, ask) {
   }
   const { data, error } = await sb.from("messages").delete().eq("id", id).select();
   if (error) { showErr("Delete failed: ", error); return; }
-  if (!data || !data.length) { showErr("Delete failed: ", { message: "nothing was deleted." }); return; }
+  if (!data || !data.length) { showErr("Delete failed: ", { message: "nothing was deleted. Run the SQL setup again." }); return; }
   const p = upPath(m.content); if (p) sb.storage.from("uploads").remove([p]);
   if (m.content.startsWith("dmfile:")) sb.storage.from("dm-files").remove([m.content.slice(7)]);
   applyDelete(id);
@@ -1050,7 +1269,11 @@ async function send(text) {
   if (!text.startsWith("dmfile:")) text = censor(text);
   if (!text.trim()) return true;
   const { data, error } = await sb.from("messages").insert({ channel, username: user, content: text }).select().maybeSingle();
-  if (error) { showErr("Send failed: ", error); return false; }
+  if (error) {
+    if (/too fast|limit reached/i.test(error.message)) await alertBox(error.message, "Slow down");
+    else showErr("Send failed: ", error);
+    return false;
+  }
   if (data) deliver(data);
   return true;
 }
@@ -1140,6 +1363,7 @@ function setMode(m) {
 }
 const amsg = (t, ok) => { $("amsg").textContent = t; $("amsg").className = ok ? "ok" : ""; };
 async function forgotPassword() {
+  if (location.protocol === "file:") { amsg("Password reset only works on your hosted website, not from a file on your computer."); return; }
   const email = $("aemail").value.trim();
   if (!email) { amsg("Enter your email above, then click Forgot password."); return; }
   $("aforgot").disabled = true;
@@ -1158,7 +1382,7 @@ async function enter(session) {
   uid = session.user.id;
   const { data, error } = await sb.from("profiles").select(PCOLS).eq("id", uid).maybeSingle();
   if (error) { showErr("Couldn't load your profile: ", error); return; }
-  if (!data) { showErr("Profile missing: ", { message: "your profile could not be found. Please log out and sign up again." }); return; }
+  if (!data) { showErr("Profile missing: ", { message: "run the SQL setup, then log out and sign up again." }); return; }
   user = data.username;
   profiles[user] = data;
   const stored = loadStoredStatus();
@@ -1177,6 +1401,7 @@ async function submitAuth() {
   try {
     if (mode === "sign") {
       if (!/^\w{3,20}$/.test(name)) { amsg("Username must be 3-20 letters, numbers or underscores."); return; }
+      if (pass.length < 8) { amsg("Password must be at least 8 characters."); return; }
       const { data: free, error: e1 } = await sb.rpc("username_available", { n: name });
       if (e1) { showErr("Error: ", e1); return; }
       if (!free) { amsg("That username is taken."); return; }
@@ -1202,7 +1427,7 @@ $("logout").onclick = async () => { if (vc) leaveVC(); await sb.auth.signOut(); 
 // Password reset (opened from the email link): in-page form instead of a plain-text prompt
 $("rsave").onclick = async () => {
   const np = $("rpass").value;
-  if (np.length < 6) { $("rmsg").textContent = "Password must be at least 6 characters."; $("rmsg").className = ""; return; }
+  if (np.length < 8) { $("rmsg").textContent = "Password must be at least 8 characters."; $("rmsg").className = ""; return; }
   $("rsave").disabled = true;
   const { error } = await sb.auth.updateUser({ password: np });
   $("rsave").disabled = false;
@@ -1238,7 +1463,7 @@ $("pfile").onchange = async e => {
   const { data, error: e2 } = await sb.from("profiles").update({ avatar_url: url }).eq("id", uid).select().maybeSingle();
   if (e2) { $("pmsg").textContent = "Save failed: " + e2.message; return; }
   if (!data) {
-    $("pmsg").textContent = "Save failed: your profile was not updated.";
+    $("pmsg").textContent = "Save failed: profile not updated. Open the Supabase setup dialog and re-run the SQL.";
     return;
   }
   profiles[user] = data;
@@ -1283,7 +1508,7 @@ $("cpsave").onclick = async () => {
   const say = (t, ok) => { $("cpmsg").textContent = t; $("cpmsg").className = ok ? "ok" : ""; };
   const oldp = $("cpold").value, np = $("cpnew").value, np2 = $("cpnew2").value;
   if (!oldp) return say("Enter your current password.");
-  if (np.length < 6) return say("The new password must be at least 6 characters.");
+  if (np.length < 8) return say("The new password must be at least 8 characters.");
   if (np !== np2) return say("The new passwords don't match.");
   if (np === oldp) return say("The new password must be different from your current one.");
   $("cpsave").disabled = true;
@@ -1308,6 +1533,8 @@ $("me").addEventListener("click", e => {
   openProfile();
 });
 
+$("copysql").onclick = () => { navigator.clipboard.writeText($("sql").textContent); $("copysql").textContent = "Copied!"; setTimeout(() => $("copysql").textContent = "Copy SQL", 1500); };
+$("closesetup").onclick = () => $("setup").classList.add("hide");
 
 sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 // Wait for the session, then show either the app or the login screen
@@ -1316,6 +1543,14 @@ sb.auth.getSession().then(({ data }) => {
   else {
     $("app").classList.add("hide");
     $("auth").classList.remove("hide");
+    // Friendly message when an email link (reset/confirm) comes back with an error
+    const hp = new URLSearchParams(location.hash.replace(/^#/, ""));
+    if (hp.get("error")) {
+      amsg(hp.get("error_code") === "otp_expired"
+        ? "That email link is invalid or has expired. Click Forgot password to get a new one."
+        : (hp.get("error_description") || "Something went wrong with that link."));
+      history.replaceState(null, "", location.pathname + location.search);
+    }
   }
 });
 sb.auth.onAuthStateChange((ev, session) => {
